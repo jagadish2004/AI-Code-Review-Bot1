@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Code Review Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand">⌘ AI Code Review Bot</div><span>Smart code analysis</span></header>
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">DEVELOPER TOOLKIT</p>
+    <h1>Write better code.<br><span>Ship with confidence.</span></h1>
+    <p>Paste your source code or upload a file to review quality, identify issues, and get improvement suggestions.</p>
+  </section>
+  <section class="panel">
+    <form id="reviewForm">
+      <div class="form-head"><h2>Submit code for review</h2><span>Max 1 MB upload</span></div>
+      <label for="code">Your code</label>
+      <textarea id="code" name="code" placeholder="Paste your Python, JavaScript, Java, SQL or other code here..."></textarea>
+      <div class="upload-row"><input id="file" name="file" type="file" accept=".py,.js,.java,.html,.css,.sql,.php,.ts,.jsx,.tsx,.cpp,.c"><button type="submit" id="submitBtn">Review code →</button></div>
+      <p class="hint">Supported files: Python, JavaScript, Java, HTML, CSS, SQL, PHP, TypeScript, C/C++.</p>
+    </form>
+    <div id="status" role="status"></div>
+  </section>
+  <section id="results" class="results hidden">
+    <div class="result-head"><div><p class="eyebrow">ANALYSIS REPORT</p><h2>Review results</h2></div><div class="score"><strong id="score">--</strong><small>Quality score</small></div></div>
+    <p id="summary"></p>
+    <div class="result-grid">
+      <div class="result-card"><h3>Code issues</h3><ul id="issues"></ul></div>
+      <div class="result-card"><h3>Security scan</h3><ul id="security"></ul></div>
+      <div class="result-card"><h3>Suggestions</h3><ul id="suggestions"></ul></div>
+    </div>
+    <div class="result-card improved"><div class="form-head"><h3>Improved code / notes</h3><button type="button" class="secondary" id="copyBtn">Copy</button></div><pre><code id="improved"></code></pre></div>
+  </section>
+  <section class="history">
+    <h2>Recent reviews</h2>
+    {% if recent %}
+      {% for item in recent %}
+      <div class="history-item"><strong>{{ item.filename }}</strong><span>{{ item.created_at }}</span><p>{{ item.summary }}</p></div>
+      {% endfor %}
+    {% else %}<p class="muted">Your completed reviews will appear here.</p>{% endif %}
+  </section>
+</main>
+<footer>AI Code Review Bot · Built with Python and Flask</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

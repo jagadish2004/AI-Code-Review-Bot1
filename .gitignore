@@ -1,0 +1,31 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and API keys
+.env
+
+# Database
+reviews.db
+*.sqlite3
+
+# Uploaded temporary files
+uploads/*
+!uploads/.gitkeep
+
+# Testing cache
+.pytest_cache/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
